@@ -14,7 +14,7 @@
 - Bombe から参照・準拠するもの:
   - クリップボード形式（点字エンコード、zstd 辞書圧縮）の仕様
   - ルールの JSON スキーマ（フィールド名と値の意味）
-  - 展開に必要な zstd 辞書バイナリ（扱いは [DICTIONARY.md](DICTIONARY.md) を参照）
+  - 展開に必要な zstd 辞書バイナリ（扱いは [DICTIONARY.md](../src/codec/DICTIONARY.md) を参照）
   - (他は参照しない)
 - 自前で実装するもの:
   - データモデル

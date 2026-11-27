@@ -11,7 +11,7 @@ Bombe にはルールをクリップボードへ書き出す機能と、クリ�
 - Bombe 本体リポジトリから取り込むもの:
   - クリップボード形式（圧縮・JSON）の読み書き仕様
   - ルールデータの形式・スキーマ定義
-  - 圧縮展開に必要な zstd 辞書（[docs/DICTIONARY.md](docs/DICTIONARY.md)）
+  - 圧縮展開に必要な zstd 辞書（[src/codec/DICTIONARY.md](src/codec/DICTIONARY.md)）
   - (これ以外の要素には依存しない)
 - このツールで独自実装するもの:
   - ルール一覧の操作
