@@ -1,0 +1,37 @@
+{
+  "rules": [
+    {
+      "apply_region_bitmap": 2,
+      "apply_region_type": 25600,
+      "group": 0,
+      "paused": 0,
+      "priority": 0,
+      "region_count": 1,
+      "region_type": [256],
+      "square_counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "comment": "R1 == 0 → safe"
+    },
+    {
+      "apply_region_bitmap": 6,
+      "apply_region_type": 25600,
+      "group": 2,
+      "paused": 0,
+      "priority": 0,
+      "region_count": 2,
+      "region_type": [256, 258],
+      "square_counts": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "comment": "R1==0, R2==2, overlap==1 → safe"
+    },
+    {
+      "apply_region_bitmap": 2,
+      "apply_region_type": 25601,
+      "group": 0,
+      "paused": 1,
+      "priority": 0,
+      "region_count": 1,
+      "region_type": [512],
+      "square_counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "comment": "paused bomb rule"
+    }
+  ]
+}

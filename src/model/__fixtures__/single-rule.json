@@ -1,0 +1,13 @@
+{
+  "rule": {
+    "apply_region_bitmap": 2,
+    "apply_region_type": 25600,
+    "group": 0,
+    "paused": 0,
+    "priority": 0,
+    "region_count": 1,
+    "region_type": [256],
+    "square_counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "comment": "R1 == 0 → safe"
+  }
+}

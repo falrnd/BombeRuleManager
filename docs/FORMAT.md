@@ -39,7 +39,7 @@ Bombe がルールをクリップボードへ書き出す形式と、ルール 1
 
 エリアの添字はビットマスクで、通常ルールではビット 0 が R1、ビット 1 が R2 を表す。たとえば添字 3 は R1 と R2 の重なり。
 
-領域種別の `type` の値（Bombe の `RegionType::Type`）: 0 NONE、1 EQUAL、2 LESS、3 MORE、4 XOR2、5 XOR3、6 XOR22、7 XOR222、8 NOTEQUAL、9 PARITY、10 XOR1、11 XOR11、12 PRIME、13 TRIANGLE、14 POW2、15 FIBONACCI、16 BOX、100 SET、101 VISIBILITY。`value` は符号付き 8 ビット、`var` は変数 a〜e のビットマスク。
+領域種別の `type` の値（Bombe の `RegionType::Type`、Steam 版 2025-08-07 = commit [`40b8891`](https://github.com/CharlieBrej/Bombe/tree/40b8891c0a0ca179a3bf2885ec2ab717ec3eee5c) 準拠）: 0 NONE、1 EQUAL、2 LESS、3 MORE、4 XOR2、5 XOR3、6 XOR22、7 XOR222、8 NOTEQUAL、9 PARITY、10 XOR1、11 XOR11、12 PRIME、13 TRIANGLE、14 POW2、15 FIBONACCI、16 BOX、100 SET、101 VISIBILITY。`value` は符号付き 8 ビット、`var` は変数 a〜e のビットマスク。
 
 クリップボード書き出しには `used_count` `clear_count` `cpu_time` は含まれない。これらはセーブファイルにだけ保存される統計。
 
