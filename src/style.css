@@ -1,0 +1,110 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.4;
+}
+
+body {
+  margin: 0;
+  padding: 1rem 1.5rem;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+textarea {
+  width: 100%;
+  min-height: 5.5rem;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  padding: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+button {
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+
+.status {
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.error {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d33;
+  background: rgba(221, 51, 51, 0.12);
+  color: #f66;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.table-wrap {
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+table {
+  width: auto;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+th,
+td {
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  border-right: 1px solid rgba(128, 128, 128, 0.2);
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: Canvas;
+  border-bottom: 2px solid rgba(128, 128, 128, 0.45);
+  white-space: nowrap;
+}
+
+tr.paused {
+  opacity: 0.55;
+}
+
+tr.special {
+  background: rgba(255, 193, 7, 0.08);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.list {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.muted {
+  opacity: 0.6;
+}
