@@ -29,7 +29,7 @@ Bombe がルールをクリップボードへ書き出す形式と、ルール 1
 | `region_count` | 入力領域の数（最大 4） |
 | `neg_reg_count`, `if_reg_count` | 否定領域、IF/THEN 領域の数（省略時 0） |
 | `region_type` | 領域種別の配列。整数 1 個に `var<<16 \| type<<8 \| value` |
-| `square_counts` | ベン図の各エリアの条件（16 要素、添字は領域のビットマスク） |
+| `square_counts` | ベン図の各エリアの条件（16 要素、添字は領域のビットマスク、値は `region_type` と同じ形式） |
 | `apply_region_type`, `apply_if_region_type` | アクション。type 100 は確定（value 0 が安全、1 が爆弾）、101 は表示切替 |
 | `apply_region_bitmap`, `neg_apply_region_bitmap` | アクション対象エリアのビットマップ |
 | `priority` | -2〜2。領域を作るルールだけ意味を持ち、他は 0 |

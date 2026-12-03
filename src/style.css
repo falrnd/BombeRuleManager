@@ -108,3 +108,32 @@ tr.special {
 .muted {
   opacity: 0.6;
 }
+
+.region-diagram {
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.region-labels {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.25rem;
+}
+
+.region-diagram td {
+  min-width: 1.5rem;
+  padding: 0.15rem 0.25rem;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  border-radius: 2px;
+  text-align: center;
+}
+
+.region-diagram .region-spacer,
+.region-diagram .region-label {
+  border-color: transparent;
+}
+
+.region-diagram .region-label {
+  font-weight: 600;
+}
