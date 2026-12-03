@@ -1,5 +1,5 @@
 import { html } from 'lit-html';
-import type { BombeRule } from '../model/rule';
+import { decodeRegionType, REGION_TYPE, type BombeRule } from '../model/rule';
 import { formatRegionType } from './format';
 
 // Masks follow the observed Steam layout for four regions. Smaller layouts
@@ -29,6 +29,10 @@ export function renderRegionDiagram(rule: BombeRule) {
   const layout = REGION_LAYOUTS[rule.region_count];
   if (!layout) return null;
 
+  const isVisibility = decodeRegionType(rule.apply_region_type).type === REGION_TYPE.VISIBILITY;
+  const areaTargets = isVisibility ? 0 : rule.apply_region_bitmap;
+  const regionTargets = isVisibility ? rule.apply_region_bitmap : 0;
+
   return html`
     <table class="region-diagram" aria-label="領域図">
       <tbody>
@@ -36,24 +40,33 @@ export function renderRegionDiagram(rule: BombeRule) {
           ${row.map((mask) => {
             if (mask === null) return html`<td class="region-spacer"></td>`;
             if (typeof mask === 'string') {
-              const packed = rule.region_type[Number(mask[1]) - 1];
+              const index = Number(mask[1]) - 1;
+              const packed = rule.region_type[index];
               const expression = packed === undefined ? mask : formatRegionType(packed);
-              return html`<td class="mono region-label" title=${mask} aria-label=${`${mask}: ${expression}`}>
+              const isTarget = (regionTargets & (1 << index)) !== 0;
+              const label = isTarget ? `${mask}: ${expression} / 行動対象` : `${mask}: ${expression}`;
+              return html`<td
+                class=${isTarget ? 'mono region-label region-target' : 'mono region-label'}
+                title=${label}
+                aria-label=${label}
+              >
                 ${expression}
               </td>`;
             }
 
             const raw = rule.square_counts[mask] ?? 0;
-            if (mask === 0 && raw === 0) return html`<td class="region-spacer"></td>`;
+            const isTarget = (areaTargets & (1 << mask)) !== 0;
+            if (mask === 0 && raw === 0 && !isTarget) return html`<td class="region-spacer"></td>`;
 
             const condition = formatRegionType(raw);
             const regions = REGION_BITS
               .map((bit, index) => (mask & bit) !== 0 ? `R${index + 1}` : '')
               .filter(Boolean);
             const area = mask === 0 ? '領域外' : `${regions.join(' ∩ ')} のみ`;
-            const label = raw === 0 ? area : `${area} / 条件 ${condition} (raw ${raw})`;
+            const description = raw === 0 ? area : `${area} / 条件 ${condition} (raw ${raw})`;
+            const label = isTarget ? `${description} / 行動対象` : description;
 
-            return html`<td class="mono" title=${label} aria-label=${label}>
+            return html`<td class=${isTarget ? 'mono region-target' : 'mono'} title=${label} aria-label=${label}>
               ${condition}
             </td>`;
           })}

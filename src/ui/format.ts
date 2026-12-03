@@ -81,10 +81,6 @@ export function formatRegionType(packed: number): string {
   }
 }
 
-export function formatBitmap(bitmap: number): string {
-  return `${bitmap} (0b${(bitmap >>> 0).toString(2).padStart(4, '0')})`;
-}
-
 export function formatNonZeroSquareCounts(squareCounts: number[]): Array<{ index: number; mask: string; value: number }> {
   const entries: Array<{ index: number; mask: string; value: number }> = [];
   for (let i = 0; i < squareCounts.length; i++) {

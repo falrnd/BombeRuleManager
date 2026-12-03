@@ -137,3 +137,7 @@ tr.special {
 .region-diagram .region-label {
   font-weight: 600;
 }
+
+.region-diagram .region-target {
+  background-color: #214565;
+}

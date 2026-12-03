@@ -4,7 +4,7 @@ import { live } from 'lit-html/directives/live.js';
 import { parseClipboardRules } from './model/parser';
 import { isSpecialRule, type BombeRule, type RuleDocument } from './model/rule';
 import sampleRulesText from './model/__fixtures__/multi-rules.json?raw';
-import { formatBitmap, formatGroup, formatNonZeroSquareCounts, formatRegionType } from './ui/format';
+import { formatGroup, formatNonZeroSquareCounts, formatRegionType } from './ui/format';
 import { renderRegionDiagram } from './ui/region-diagram';
 
 interface AppState {
@@ -89,12 +89,6 @@ function renderRuleRow(rule: BombeRule, index: number) {
         `}
       </td>
       <td class="mono">
-        ${formatBitmap(rule.apply_region_bitmap)}
-        ${rule.neg_apply_region_bitmap !== undefined
-          ? html`<div>neg: ${formatBitmap(rule.neg_apply_region_bitmap)}</div>`
-          : ''}
-      </td>
-      <td class="mono">
         ${special
           ? `YES (neg=${rule.neg_reg_count ?? 0}, if=${rule.if_reg_count ?? 0})`
           : html`<span class="muted">no</span>`}
@@ -151,7 +145,6 @@ function renderApp(): void {
                     <th>領域</th>
                     <th>行動</th>
                     <th>領域図</th>
-                    <th>apply_region_bitmap</th>
                     <th>special</th>
                     <th>コメント</th>
                   </tr>
